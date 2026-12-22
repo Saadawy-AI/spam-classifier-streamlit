@@ -123,3 +123,5 @@ This README intentionally avoids publishing an unverified headline score. The sa
 ---
 
 <p align="center"><sub>Applied NLP · Text classification · Interactive machine-learning demo</sub></p>
+
+<!-- Profile repository ordering refresh: position 12 of 14 -->
