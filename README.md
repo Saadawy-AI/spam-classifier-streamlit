@@ -1,102 +1,125 @@
-# 📩 Spam Message Classifier
+<div align="center">
 
-An end-to-end **NLP + Machine Learning** project that classifies text messages as **Spam** or **Ham**, with a **Streamlit** web app for real-time predictions.
+# ✉️ Spam Message Classifier
 
-The pipeline covers everything from text preprocessing and feature extraction to model training, evaluation, and deployment.
+### Natural Language Processing · TF-IDF · Multinomial Naive Bayes
 
----
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/NLP-NLTK-154F5B?style=for-the-badge" alt="NLTK">
+  <img src="https://img.shields.io/badge/Scikit--learn-TF--IDF%20%7C%20Naive%20Bayes-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
+</p>
 
-## 📌 Overview
+**An end-to-end text classification application that identifies whether a message is Spam or Ham.**
 
-The goal is to detect spam messages by analyzing their textual content using NLP techniques and a trained classification model.
-
-**Pipeline:**
-- Text cleaning and normalization
-- Tokenization, stopword removal, and lemmatization
-- Feature extraction with **TF-IDF**
-- Classification using **Multinomial Naive Bayes**
-- Model evaluation (accuracy, precision, recall, F1-score)
-- Interactive prediction via a Streamlit interface
+</div>
 
 ---
 
-## 🛠️ Tech Stack
+## 🎯 Project overview
 
-| Category | Tools |
-|---|---|
-| Language | Python |
-| Data | Pandas, NumPy |
-| NLP | NLTK |
-| ML | Scikit-learn (TF-IDF, Multinomial Naive Bayes) |
-| App | Streamlit |
-| Serialization | Joblib |
+This repository demonstrates a practical NLP workflow: clean raw text, convert messages into numerical features, train a text classifier, and expose predictions through a Streamlit interface.
 
----
+Users can enter a message and receive a **Spam** or **Ham** classification.
 
-## 📂 Project Structure
+## 🧠 NLP and machine-learning pipeline
 
+```mermaid
+flowchart TD
+    A[Raw text message] --> B[Text cleaning and normalization]
+    B --> C[Tokenization]
+    C --> D[Stop-word handling and lemmatization]
+    D --> E[TF-IDF vectorization]
+    E --> F[Multinomial Naive Bayes]
+    F --> G[Spam / Ham prediction]
+    G --> H[Streamlit interface]
 ```
-.
-├── .devcontainer/              # Dev container config
-├── Notebook/                   # EDA, preprocessing, training & evaluation
+
+### Core components
+
+| Component | Purpose |
+|---|---|
+| Text preprocessing | Normalize and prepare message text |
+| NLTK | Tokenization and language-processing utilities |
+| TF-IDF | Convert messages into weighted numerical features |
+| Multinomial Naive Bayes | Classify the vectorized message |
+| Joblib | Persist and reload the trained model artifacts |
+| Streamlit | Provide an interactive prediction interface |
+
+## 📂 Repository structure
+
+```text
+spam-classifier-streamlit/
+├── Notebook/                   # EDA, preprocessing, training and evaluation
 ├── app.py                      # Streamlit application
-├── spam_classifier_model.pkl   # Trained model
-├── tfidf_vectorizer.pkl        # Fitted TF-IDF vectorizer
+├── spam_classifier_model.pkl   # Trained classifier
+├── tfidf_vectorizer.pkl        # Fitted TF-IDF transformer
 ├── requirements.txt            # Python dependencies
-├── runtime.txt                 # Python runtime version
+├── runtime.txt                 # Runtime configuration
 └── README.md
 ```
 
----
+## 🚀 Run locally
 
-## 🚀 Getting Started
+### 1. Clone the repository
 
-**1. Clone the repository**
 ```bash
 git clone https://github.com/Saadawy-AI/spam-classifier-streamlit.git
 cd spam-classifier-streamlit
 ```
 
-**2. Install dependencies**
+### 2. Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-**3. Run the app**
+### 3. Start the Streamlit app
+
 ```bash
 streamlit run app.py
 ```
 
-Then open `http://localhost:8501` in your browser, type a message, and click **Predict** to see whether it's classified as Spam or Ham.
+Open the local URL printed by Streamlit (usually `http://localhost:8501`), enter a message, and run the prediction.
 
----
+## 📊 Model evaluation
 
-## 📊 Model Performance
+The training notebook contains the model evaluation workflow. Review its outputs for the actual experiment scores, including:
 
-The model was evaluated on a held-out validation set, achieving high accuracy with balanced precision and recall across both classes. Full evaluation details (confusion matrix, classification report) are available in the [Notebook](./Notebook).
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion matrix
 
----
+This README intentionally avoids publishing an unverified headline score. The saved model and vectorizer should be used together so that inference applies the same feature representation used during training.
 
-## 🔮 Future Improvements
+## 🛠️ Technology stack
 
-- [ ] Compare against other models (Logistic Regression, SVM)
-- [ ] Experiment with deep learning approaches (LSTM, BERT)
-- [ ] Show prediction confidence/probability in the UI, not just the label
-- [ ] Deploy publicly on Streamlit Community Cloud and link the live demo here
-- [ ] Add unit tests for the preprocessing pipeline
+| Area | Tools |
+|---|---|
+| Language | Python |
+| Data handling | Pandas, NumPy |
+| NLP | NLTK |
+| Feature extraction | scikit-learn TF-IDF |
+| Classifier | Multinomial Naive Bayes |
+| Model persistence | Joblib |
+| User interface | Streamlit |
 
----
+## 🔭 Potential extensions
+
+- Compare Naive Bayes with Logistic Regression and linear SVM.
+- Add prediction confidence and class-probability visualization.
+- Add automated tests for text preprocessing and inference.
+- Track model quality on newly collected messages.
+- Document dataset provenance and class distribution alongside evaluation results.
 
 ## 👤 Author
 
-**Mohamed Saadawy**
-Data Engineering & ML Engineering Student
-
-- GitHub: [@Saadawy-AI](https://github.com/Saadawy-AI)
-- LinkedIn: [muhammad-saadawy](https://linkedin.com/in/muhammad-saadawy)
+**Muhammad Mostafa Saadawy**  
+[GitHub](https://github.com/Saadawy-AI) · [LinkedIn](https://www.linkedin.com/in/muhammad-saadawy) · [Portfolio](https://saadawy-portfolio.vercel.app)
 
 ---
 
-## 📝 License
-
-This project is open for learning and reference purposes. Feel free to fork and build on it.
+<p align="center"><sub>Applied NLP · Text classification · Interactive machine-learning demo</sub></p>
